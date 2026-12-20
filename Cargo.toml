@@ -1,0 +1,18 @@
+[package]
+name = "i18next"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A port of i18next to Rust: the same translation JSON files, plurals, context, interpolation, nesting and fallbacks, checked call by call against i18next itself."
+license = "MIT AND Unicode-3.0"
+authors = ["Abdul Moueed Alvi"]
+repository = "https://github.com/Abdulmoueed6Alvi/i18next-rs"
+documentation = "https://docs.rs/i18next"
+readme = "README.md"
+keywords = ["i18n", "i18next", "translation", "localization", "plural"]
+categories = ["internationalization", "localization"]
+include = ["/src/**/*.rs", "/data/plurals.json", "/README.md", "/CHANGELOG.md", "/LICENSE", "/NOTICE", "/Cargo.toml"]
+
+[dependencies]
+regex = "1.11"
+serde_json = { version = "1.0.140", features = ["preserve_order"] }
