@@ -1,0 +1,3776 @@
+[
+ {
+  "name": "basics",
+  "init": {
+   "lng": "en",
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   },
+   "ns": [
+    "translation",
+    "common"
+   ]
+  },
+  "calls": [
+   [
+    "t",
+    "hello",
+    {
+     "name": "Ada"
+    }
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "name": "<script>"
+    }
+   ],
+   [
+    "t",
+    "unescaped",
+    {
+     "html": "<b>bold</b>"
+    }
+   ],
+   [
+    "t",
+    "deep.inner.leaf",
+    {
+     "user": {
+      "name": "Bo"
+     }
+    }
+   ],
+   [
+    "t",
+    "common:save"
+   ],
+   [
+    "t",
+    "save",
+    {
+     "ns": "common"
+    }
+   ],
+   [
+    "t",
+    "cancel",
+    {
+     "ns": [
+      "translation",
+      "common"
+     ]
+    }
+   ],
+   [
+    "t",
+    "only"
+   ],
+   [
+    "t",
+    "Can I use natural keys? Sure."
+   ],
+   [
+    "t",
+    "ns:like"
+   ],
+   [
+    "t",
+    "dot.key"
+   ],
+   [
+    "t",
+    "nope"
+   ],
+   [
+    "t",
+    [
+     "nope",
+     "hello"
+    ],
+    {
+     "name": "X"
+    }
+   ],
+   [
+    "t",
+    "missingVar",
+    {
+     "count": 2
+    }
+   ],
+   [
+    "t",
+    "missingVar"
+   ],
+   [
+    "t",
+    "twice",
+    {
+     "a": "1",
+     "b": 2
+    }
+   ],
+   [
+    "t",
+    "num",
+    {
+     "x": 1.5,
+     "y": true,
+     "z": null,
+     "arr": [
+      1,
+      null,
+      "x"
+     ],
+     "o": {
+      "a": 1
+     }
+    }
+   ],
+   [
+    "t",
+    "empty"
+   ],
+   [
+    "t",
+    "nul"
+   ],
+   [
+    "t",
+    "obj"
+   ],
+   [
+    "t",
+    "list"
+   ],
+   [
+    "t",
+    "obj",
+    {
+     "returnObjects": true,
+     "name": "N"
+    }
+   ],
+   [
+    "t",
+    "list",
+    {
+     "returnObjects": true,
+     "name": "N"
+    }
+   ],
+   [
+    "t",
+    "list",
+    {
+     "joinArrays": " / ",
+     "name": "N"
+    }
+   ],
+   [
+    "t",
+    "obj.n"
+   ],
+   [
+    "exists",
+    "hello"
+   ],
+   [
+    "exists",
+    "nope"
+   ],
+   [
+    "exists",
+    "obj"
+   ],
+   [
+    "exists",
+    "obj",
+    {
+     "returnObjects": false
+    }
+   ],
+   [
+    "exists",
+    "common:save"
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "lng": "de",
+     "name": "Ada"
+    }
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "lng": "de-AT",
+     "name": "Ada"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "lng": "de-AT",
+     "count": 2
+    }
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "replace": {
+      "name": "Rep"
+     }
+    }
+   ],
+   [
+    "t",
+    "injected",
+    {
+     "v": "{{name}}",
+     "name": "X"
+    }
+   ],
+   [
+    "t",
+    "injected",
+    {
+     "v": "$t(hello)",
+     "name": "Y"
+    }
+   ],
+   [
+    "t",
+    "nope",
+    {
+     "defaultValue": "Default {{name}}",
+     "name": "D"
+    }
+   ],
+   [
+    "t",
+    "nope",
+    "plain default"
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "skipInterpolation": true
+    }
+   ],
+   [
+    "state"
+   ]
+  ]
+ },
+ {
+  "name": "plurals",
+  "init": {
+   "lng": "en",
+   "fallbackLng": "en",
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "key",
+    {
+     "count": 0
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 1
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 2
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 1.5
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": -1
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 1000000
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": "1"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": null
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 0,
+     "lng": "ru"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 1,
+     "lng": "ru"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 2,
+     "lng": "ru"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 5,
+     "lng": "ru"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 11,
+     "lng": "ru"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 21,
+     "lng": "ru"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 22,
+     "lng": "ru"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 25,
+     "lng": "ru"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 101,
+     "lng": "ru"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 111,
+     "lng": "ru"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 1.5,
+     "lng": "ru"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 0,
+     "lng": "ar"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 1,
+     "lng": "ar"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 2,
+     "lng": "ar"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 3,
+     "lng": "ar"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 11,
+     "lng": "ar"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 100,
+     "lng": "ar"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 102,
+     "lng": "ar"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 0,
+     "lng": "ja"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 1,
+     "lng": "ja"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 5,
+     "lng": "ja"
+    }
+   ],
+   [
+    "t",
+    "place",
+    {
+     "count": 1,
+     "ordinal": true
+    }
+   ],
+   [
+    "t",
+    "place",
+    {
+     "count": 2,
+     "ordinal": true
+    }
+   ],
+   [
+    "t",
+    "place",
+    {
+     "count": 3,
+     "ordinal": true
+    }
+   ],
+   [
+    "t",
+    "place",
+    {
+     "count": 4,
+     "ordinal": true
+    }
+   ],
+   [
+    "t",
+    "place",
+    {
+     "count": 11,
+     "ordinal": true
+    }
+   ],
+   [
+    "t",
+    "place",
+    {
+     "count": 12,
+     "ordinal": true
+    }
+   ],
+   [
+    "t",
+    "place",
+    {
+     "count": 13,
+     "ordinal": true
+    }
+   ],
+   [
+    "t",
+    "place",
+    {
+     "count": 21,
+     "ordinal": true
+    }
+   ],
+   [
+    "t",
+    "place",
+    {
+     "count": 22,
+     "ordinal": true
+    }
+   ],
+   [
+    "t",
+    "place",
+    {
+     "count": 23,
+     "ordinal": true
+    }
+   ],
+   [
+    "t",
+    "place",
+    {
+     "count": 101,
+     "ordinal": true
+    }
+   ],
+   [
+    "t",
+    "place",
+    {
+     "count": 111,
+     "ordinal": true
+    }
+   ],
+   [
+    "t",
+    "friend",
+    {
+     "context": "male"
+    }
+   ],
+   [
+    "t",
+    "friend",
+    {
+     "context": "female"
+    }
+   ],
+   [
+    "t",
+    "friend",
+    {
+     "context": "other"
+    }
+   ],
+   [
+    "t",
+    "friend",
+    {
+     "context": ""
+    }
+   ],
+   [
+    "t",
+    "friend",
+    {
+     "context": "male",
+     "count": 1
+    }
+   ],
+   [
+    "t",
+    "friend",
+    {
+     "context": "male",
+     "count": 3
+    }
+   ],
+   [
+    "t",
+    "friend",
+    {
+     "context": "female",
+     "count": 3
+    }
+   ],
+   [
+    "t",
+    "nope",
+    {
+     "count": 1,
+     "defaultValue_one": "one def",
+     "defaultValue_other": "{{count}} defs"
+    }
+   ],
+   [
+    "t",
+    "nope",
+    {
+     "count": 4,
+     "defaultValue_one": "one def",
+     "defaultValue_other": "{{count}} defs"
+    }
+   ],
+   [
+    "t",
+    "nope",
+    {
+     "count": 0,
+     "defaultValue_zero": "zero def",
+     "defaultValue_other": "o"
+    }
+   ],
+   [
+    "t",
+    "nope",
+    {
+     "count": 2,
+     "ordinal": true,
+     "defaultValue_ordinal_two": "2nd def"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 7,
+     "lng": "xx"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 7,
+     "lng": "de-CH"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "nesting",
+  "init": {
+   "lng": "en",
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "nest",
+    {
+     "name": "Ada"
+    }
+   ],
+   [
+    "t",
+    "nestOpts",
+    {
+     "n": 1
+    }
+   ],
+   [
+    "t",
+    "nestOpts",
+    {
+     "n": 5
+    }
+   ],
+   [
+    "t",
+    "nestCtx",
+    {
+     "who": "female"
+    }
+   ],
+   [
+    "t",
+    "nestFmt",
+    {
+     "name": "ada"
+    }
+   ],
+   [
+    "t",
+    "nestDefault"
+   ],
+   [
+    "t",
+    "list",
+    {
+     "returnObjects": true,
+     "name": "L"
+    }
+   ],
+   [
+    "t",
+    "fmt",
+    {
+     "val": "abc"
+    }
+   ],
+   [
+    "t",
+    "fmtLng",
+    {
+     "val": "v"
+    }
+   ],
+   [
+    "t",
+    "fmtLng",
+    {
+     "val": "v",
+     "lng": "de"
+    }
+   ],
+   [
+    "t",
+    "fmt",
+    {
+     "val": "x",
+     "formatParams": {
+      "val": {
+       "left": "[",
+       "right": "]"
+      }
+     }
+    }
+   ]
+  ]
+ },
+ {
+  "name": "fallbacks",
+  "init": {
+   "lng": "de-AT",
+   "fallbackLng": {
+    "de-AT": [
+     "de"
+    ],
+    "default": [
+     "en"
+    ]
+   },
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "state"
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "name": "A"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 1
+    }
+   ],
+   [
+    "t",
+    "friend"
+   ],
+   [
+    "changeLanguage",
+    "ru"
+   ],
+   [
+    "state"
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "name": "B"
+    }
+   ],
+   [
+    "changeLanguage",
+    "pt-BR"
+   ],
+   [
+    "state"
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "name": "C"
+    }
+   ],
+   [
+    "changeLanguage",
+    "EN-us"
+   ],
+   [
+    "state"
+   ],
+   [
+    "changeLanguage",
+    "zh_Hant_TW"
+   ],
+   [
+    "state"
+   ],
+   [
+    "changeLanguage",
+    "cimode"
+   ],
+   [
+    "t",
+    "hello"
+   ],
+   [
+    "dir",
+    "ar"
+   ],
+   [
+    "dir",
+    "he-IL"
+   ],
+   [
+    "dir",
+    "en"
+   ],
+   [
+    "dir",
+    "az-Arab"
+   ],
+   [
+    "dir",
+    "ur"
+   ],
+   [
+    "dir",
+    "uz-Latn"
+   ]
+  ]
+ },
+ {
+  "name": "load languageOnly",
+  "init": {
+   "lng": "de-AT",
+   "load": "languageOnly",
+   "fallbackLng": "en",
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "state"
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "name": "A"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "load currentOnly",
+  "init": {
+   "lng": "de-AT",
+   "load": "currentOnly",
+   "fallbackLng": "en",
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "state"
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "name": "A"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 2
+    }
+   ]
+  ]
+ },
+ {
+  "name": "supportedLngs",
+  "init": {
+   "lng": "de-AT",
+   "supportedLngs": [
+    "en",
+    "de"
+   ],
+   "nonExplicitSupportedLngs": true,
+   "fallbackLng": "en",
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "state"
+   ],
+   [
+    "changeLanguage",
+    "fr"
+   ],
+   [
+    "state"
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "name": "S"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "supportedLngs strict",
+  "init": {
+   "lng": "de-AT",
+   "supportedLngs": [
+    "en",
+    "de"
+   ],
+   "fallbackLng": "en",
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "state"
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "name": "S"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "lowerCaseLng",
+  "init": {
+   "lng": "DE-at",
+   "lowerCaseLng": true,
+   "fallbackLng": "en",
+   "resources": {
+    "de-at": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "state"
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "name": "L"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "separators off",
+  "init": {
+   "lng": "en",
+   "keySeparator": false,
+   "nsSeparator": false,
+   "resources": {
+    "en": {
+     "translation": {
+      "a.b": "flat a.b",
+      "c:d": "colon",
+      "Hello. How are you?": "natural"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "a.b"
+   ],
+   [
+    "t",
+    "c:d"
+   ],
+   [
+    "t",
+    "Hello. How are you?"
+   ],
+   [
+    "t",
+    "missing.key: value"
+   ]
+  ]
+ },
+ {
+  "name": "custom separators",
+  "init": {
+   "lng": "en",
+   "keySeparator": "/",
+   "nsSeparator": "::",
+   "pluralSeparator": "__",
+   "contextSeparator": "#",
+   "ns": [
+    "translation",
+    "x"
+   ],
+   "resources": {
+    "en": {
+     "translation": {
+      "a": {
+       "b": "A/B"
+      },
+      "n__one": "one",
+      "n__other": "{{count}} other",
+      "c#m": "ctx m",
+      "c#m__one": "ctx m one"
+     },
+     "x": {
+      "y": "XY"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "a/b"
+   ],
+   [
+    "t",
+    "x::y"
+   ],
+   [
+    "t",
+    "n",
+    {
+     "count": 1
+    }
+   ],
+   [
+    "t",
+    "n",
+    {
+     "count": 3
+    }
+   ],
+   [
+    "t",
+    "c",
+    {
+     "context": "m"
+    }
+   ],
+   [
+    "t",
+    "c",
+    {
+     "context": "m",
+     "count": 1
+    }
+   ],
+   [
+    "t",
+    "a.b"
+   ]
+  ]
+ },
+ {
+  "name": "interpolation options",
+  "init": {
+   "lng": "en",
+   "interpolation": {
+    "prefix": "%{",
+    "suffix": "}",
+    "escapeValue": false,
+    "nestingPrefix": "#t(",
+    "nestingSuffix": ")#",
+    "defaultVariables": {
+     "app": "MyApp"
+    }
+   },
+   "resources": {
+    "en": {
+     "translation": {
+      "a": "Hi %{name} from %{app}",
+      "b": "#t(a)# and {{name}}",
+      "c": "%{- raw} %{html}"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "a",
+    {
+     "name": "<i>Ada</i>"
+    }
+   ],
+   [
+    "t",
+    "b",
+    {
+     "name": "Bo"
+    }
+   ],
+   [
+    "t",
+    "c",
+    {
+     "raw": "<r>",
+     "html": "<h>"
+    }
+   ],
+   [
+    "t",
+    "a",
+    {
+     "app": "Other"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "unescape suffix",
+  "init": {
+   "lng": "en",
+   "interpolation": {
+    "unescapeSuffix": "!"
+   },
+   "resources": {
+    "en": {
+     "translation": {
+      "a": "{{v!}} {{v}}"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "a",
+    {
+     "v": "<b>"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "skipOnVariables false",
+  "init": {
+   "lng": "en",
+   "interpolation": {
+    "skipOnVariables": false
+   },
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "injected",
+    {
+     "v": "{{name}}",
+     "name": "X"
+    }
+   ],
+   [
+    "t",
+    "injected",
+    {
+     "v": "$t(hello)",
+     "name": "Y"
+    }
+   ],
+   [
+    "t",
+    "missingVar"
+   ]
+  ]
+ },
+ {
+  "name": "handlers",
+  "init": {
+   "lng": "en",
+   "fallbackLng": [
+    "de",
+    "en"
+   ],
+   "saveMissing": true,
+   "missingKeyHandler": "$record",
+   "parseMissingKeyHandler": "$parse",
+   "missingInterpolationHandler": "$mih",
+   "returnedObjectHandler": "$roh",
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "nope"
+   ],
+   [
+    "t",
+    "nope",
+    {
+     "defaultValue": "dv"
+    }
+   ],
+   [
+    "t",
+    "missingVar"
+   ],
+   [
+    "t",
+    "obj"
+   ],
+   [
+    "t",
+    "plural.missing",
+    {
+     "count": 2
+    }
+   ],
+   [
+    "missing"
+   ]
+  ]
+ },
+ {
+  "name": "saveMissing all, no handler",
+  "init": {
+   "lng": "de-AT",
+   "fallbackLng": "en",
+   "saveMissing": true,
+   "saveMissingTo": "all",
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "brandNew",
+    {
+     "defaultValue": "Fresh"
+    }
+   ],
+   [
+    "getResource",
+    "de-AT",
+    "translation",
+    "brandNew"
+   ],
+   [
+    "t",
+    "brandNew"
+   ]
+  ]
+ },
+ {
+  "name": "returnDetails",
+  "init": {
+   "lng": "de",
+   "fallbackLng": "en",
+   "returnDetails": true,
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "hello",
+    {
+     "name": "D"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 1
+    }
+   ],
+   [
+    "t",
+    "nope"
+   ],
+   [
+    "t",
+    "common:save"
+   ]
+  ]
+ },
+ {
+  "name": "returnNull returnEmptyString",
+  "init": {
+   "lng": "en",
+   "returnNull": true,
+   "returnEmptyString": false,
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "nul"
+   ],
+   [
+    "t",
+    "empty"
+   ]
+  ]
+ },
+ {
+  "name": "appendNamespaceToMissingKey",
+  "init": {
+   "lng": "en",
+   "appendNamespaceToMissingKey": true,
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "nope"
+   ],
+   [
+    "t",
+    "common:nope"
+   ]
+  ]
+ },
+ {
+  "name": "cimode ns",
+  "init": {
+   "lng": "cimode",
+   "appendNamespaceToCIMode": true,
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "hello"
+   ],
+   [
+    "t",
+    "common:save"
+   ]
+  ]
+ },
+ {
+  "name": "fixedT",
+  "init": {
+   "lng": "en",
+   "ns": [
+    "translation",
+    "common"
+   ],
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "fixedT",
+    [
+     "de",
+     null,
+     null
+    ],
+    "hello",
+    {
+     "name": "F"
+    }
+   ],
+   [
+    "fixedT",
+    [
+     "en",
+     "common",
+     null
+    ],
+    "save"
+   ],
+   [
+    "fixedT",
+    [
+     "en",
+     null,
+     "deep.inner"
+    ],
+    "leaf",
+    {
+     "user": {
+      "name": "P"
+     }
+    }
+   ],
+   [
+    "fixedT",
+    [
+     [
+      "de-AT",
+      "de"
+     ],
+     null,
+     null
+    ],
+    "hello",
+    {
+     "name": "G"
+    }
+   ],
+   [
+    "fixedT",
+    [
+     "de",
+     null,
+     "deep"
+    ],
+    "inner.leaf",
+    {
+     "keyPrefix": "",
+     "user": {
+      "name": "Q"
+     }
+    }
+   ]
+  ]
+ },
+ {
+  "name": "postProcess",
+  "init": {
+   "lng": "en",
+   "postProcess": "bracket",
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "hello",
+    {
+     "name": "P"
+    }
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "name": "R",
+     "postProcess": "reverse"
+    }
+   ],
+   [
+    "t",
+    "nest",
+    {
+     "name": "N"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "add resources",
+  "init": {
+   "lng": "en",
+   "resources": {
+    "en": {
+     "translation": {
+      "a": {
+       "b": "old",
+       "keep": "kept"
+      }
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "addResourceBundle",
+    "en",
+    "translation",
+    {
+     "a": {
+      "b": "new",
+      "c": "added"
+     }
+    },
+    true,
+    true
+   ],
+   [
+    "t",
+    "a.b"
+   ],
+   [
+    "t",
+    "a.c"
+   ],
+   [
+    "t",
+    "a.keep"
+   ],
+   [
+    "addResourceBundle",
+    "en",
+    "translation",
+    {
+     "a": {
+      "b": "ignored"
+     }
+    },
+    true,
+    false
+   ],
+   [
+    "t",
+    "a.b"
+   ],
+   [
+    "addResource",
+    "en",
+    "translation",
+    "x.y.z",
+    "deep add"
+   ],
+   [
+    "t",
+    "x.y.z"
+   ],
+   [
+    "addResource",
+    "de",
+    "other",
+    "k",
+    "v"
+   ],
+   [
+    "t",
+    "other:k",
+    {
+     "lng": "de"
+    }
+   ],
+   [
+    "store"
+   ]
+  ]
+ },
+ {
+  "name": "language edge cases",
+  "init": {
+   "fallbackLng": "en",
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "state"
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "name": "E"
+    }
+   ],
+   [
+    "changeLanguage",
+    "../etc"
+   ],
+   [
+    "state"
+   ],
+   [
+    "changeLanguage",
+    "de"
+   ],
+   [
+    "state"
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 3
+    }
+   ]
+  ]
+ },
+ {
+  "name": "no fallback",
+  "init": {
+   "lng": "fr",
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "state"
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "name": "F"
+    }
+   ],
+   [
+    "t",
+    "key",
+    {
+     "count": 1
+    }
+   ]
+  ]
+ },
+ {
+  "name": "interpolation per call",
+  "init": {
+   "lng": "en",
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "hello",
+    {
+     "name": "<b>",
+     "interpolation": {
+      "escapeValue": false
+     }
+    }
+   ],
+   [
+    "t",
+    "hello",
+    {
+     "name": "<b>"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "escape fn",
+  "init": {
+   "lng": "en",
+   "interpolation": {
+    "escape": "$upper"
+   },
+   "resources": {
+    "en": {
+     "translation": {
+      "hello": "Hello {{name}}!",
+      "unescaped": "Hi {{- html}}",
+      "deep": {
+       "inner": {
+        "leaf": "Leaf {{user.name}}"
+       }
+      },
+      "key_one": "{{count}} item",
+      "key_other": "{{count}} items",
+      "key_zero": "no items",
+      "friend": "a friend",
+      "friend_male": "a boyfriend",
+      "friend_female": "a girlfriend",
+      "friend_male_one": "{{count}} boyfriend",
+      "friend_male_other": "{{count}} boyfriends",
+      "place_ordinal_one": "{{count}}st place",
+      "place_ordinal_two": "{{count}}nd place",
+      "place_ordinal_few": "{{count}}rd place",
+      "place_ordinal_other": "{{count}}th place",
+      "nest": "Nested: $t(hello)",
+      "nestOpts": "$t(key, {\"count\": {{n}} })",
+      "nestCtx": "$t(friend, {\"context\": \"{{who}}\"})",
+      "nestFmt": "$t(hello, uppercase)",
+      "nestDefault": "$t(nope, {\"defaultValue\": \"<dv>\"})",
+      "list": [
+       "one",
+       "two {{name}}",
+       "$t(hello)"
+      ],
+      "obj": {
+       "a": "A {{name}}",
+       "b": {
+        "c": "C"
+       },
+       "n": 5
+      },
+      "fmt": "{{val, uppercase}} {{val, wrap(left: <<; right: >>)}} {{val, wrap, uppercase}}",
+      "fmtLng": "{{val, lng}}",
+      "num": "{{x}} {{y}} {{z}} {{arr}} {{o}}",
+      "empty": "",
+      "nul": null,
+      "Can I use natural keys? Sure.": "natural",
+      "ns:like": "colon key",
+      "dot.key": "flat dot",
+      "missingVar": "Hi {{who}} and {{count}}",
+      "injected": "Value: {{v}}",
+      "twice": "{{a}}{{a}}{{b}}"
+     },
+     "common": {
+      "save": "Save",
+      "cancel": "Cancel {{what}}",
+      "hello": "Common hello",
+      "only": "only in common"
+     }
+    },
+    "de": {
+     "translation": {
+      "hello": "Hallo {{name}}!",
+      "key_one": "{{count}} Ding",
+      "key_other": "{{count}} Dinge"
+     }
+    },
+    "de-AT": {
+     "translation": {
+      "hello": "Servus {{name}}!"
+     }
+    },
+    "ru": {
+     "translation": {
+      "key_one": "{{count}} файл",
+      "key_few": "{{count}} файла",
+      "key_many": "{{count}} файлов",
+      "key_other": "{{count}} файла"
+     }
+    },
+    "ar": {
+     "translation": {
+      "key_zero": "zero",
+      "key_one": "one",
+      "key_two": "two",
+      "key_few": "few {{count}}",
+      "key_many": "many {{count}}",
+      "key_other": "other {{count}}"
+     }
+    },
+    "ja": {
+     "translation": {
+      "key_other": "{{count}}個"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "hello",
+    {
+     "name": "low"
+    }
+   ],
+   [
+    "t",
+    "unescaped",
+    {
+     "html": "low"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "maxReplaces",
+  "init": {
+   "lng": "en",
+   "interpolation": {
+    "maxReplaces": 2,
+    "skipOnVariables": false
+   },
+   "resources": {
+    "en": {
+     "translation": {
+      "a": "{{x}}{{x}}{{x}}{{x}}"
+     }
+    }
+   }
+  },
+  "calls": [
+   [
+    "t",
+    "a",
+    {
+     "x": "1"
+    }
+   ]
+  ]
+ }
+]
