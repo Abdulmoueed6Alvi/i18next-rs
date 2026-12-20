@@ -261,10 +261,8 @@ impl PluralRules {
 fn find_rules(locale: &str, table: &Value) -> String {
     let lower = locale.to_ascii_lowercase();
     let mut cut = locale.len();
-    for pat in ["-x-"] {
-        if let Some(i) = lower.find(pat) {
-            cut = cut.min(i);
-        }
+    if let Some(i) = lower.find("-x-") {
+        cut = cut.min(i);
     }
     // a singleton subtag ("-u-", "-t-", ...) starts the extensions
     let bytes = lower.as_bytes();
