@@ -1,0 +1,10 @@
+{
+  "welcome": "Willkommen zurück, {{name}}!",
+  "cart": {
+    "items_one": "{{count}} Artikel im Warenkorb",
+    "items_other": "{{count}} Artikel im Warenkorb"
+  },
+  "order": {
+    "shipped": "Bestellung #{{id}} wurde verschickt"
+  }
+}
