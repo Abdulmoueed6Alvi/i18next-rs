@@ -1,0 +1,10 @@
+{
+  "name": "i18next-rs-compat",
+  "private": true,
+  "type": "module",
+  "description": "Runs i18next for the compatibility tests and regenerates the plural rule data.",
+  "dependencies": {
+    "cldr-core": "48.0.0",
+    "i18next": "27.2.15"
+  }
+}
