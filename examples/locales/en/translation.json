@@ -1,0 +1,14 @@
+{
+  "welcome": "Welcome back, {{name}}!",
+  "cart": {
+    "items_zero": "Your cart is empty",
+    "items_one": "{{count}} item in your cart",
+    "items_other": "{{count}} items in your cart"
+  },
+  "order": {
+    "shipped": "Order #{{id}} has shipped",
+    "shipped_express": "Order #{{id}} is on its way by express delivery"
+  },
+  "footer": "Thanks for shopping with $t(brand)",
+  "brand": "Example Store"
+}
